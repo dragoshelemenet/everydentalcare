@@ -438,16 +438,27 @@ button { font-family: inherit; cursor: pointer; }
    FAQ & CONTACT + MAP
    ========================================================================== */
 .faq-list { display: flex; flex-direction: column; gap: 10px; }
-.faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+.faq-item[open] { border-color: var(--accent-border); box-shadow: 0 8px 22px rgba(12, 137, 176, 0.08); }
 .faq-item summary {
-  list-style: none; cursor: pointer; padding: 14px 18px;
-  font-weight: 700; font-size: 0.93rem; color: var(--text-dark);
-  display: flex; align-items: center; justify-content: space-between;
+  list-style: none; cursor: pointer; padding: 15px 18px;
+  font-weight: 700; font-size: 0.98rem; color: var(--text-dark);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); }
+.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); flex-shrink: 0; }
 .faq-item[open] summary::after { content: "−"; }
-.faq-answer { padding: 0 18px 14px; font-size: 0.89rem; color: var(--text-body); }
+.faq-answer {
+  padding: 13px 18px 15px;
+  margin: 0 18px 16px;
+  background: #f5fafd;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.68;
+  color: #1e293b;
+}
 .faq-item[open] .faq-answer { animation: fadeSlideIn 0.24s ease; }
 
 /* Smooth Scroll-Reveal & Micro-Animations */
