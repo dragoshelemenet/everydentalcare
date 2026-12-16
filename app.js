@@ -200,4 +200,49 @@
     else if (h.includes('instagram.com')) _sendPulse('lead', 0, 'Instagram');
     else if (h.includes('maps.app.goo.gl') || h.includes('maps.google.com')) _sendPulse('lead', 0, 'Google Maps');
   }, { passive: true });
+
+  // Calm occasional feathered sheen on primary CTA buttons & random visible photos
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const triggerSheen = (el, durationMs) => {
+      if (!el || el.classList.contains('sheen-go')) return;
+      el.classList.add('sheen-go');
+      setTimeout(() => el.classList.remove('sheen-go'), durationMs);
+    };
+
+    const runCtaSheen = () => {
+      if (document.hidden) return;
+      const ctas = Array.from(document.querySelectorAll('.btn-primary')).filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+      });
+      if (ctas.length) {
+        triggerSheen(ctas[0], 1450);
+      }
+    };
+    setTimeout(runCtaSheen, 3200);
+    setInterval(runCtaSheen, 11500);
+
+    let lastPhotoEl = null;
+    const schedulePhotoSheen = () => {
+      const delay = 6200 + Math.floor(Math.random() * 3600);
+      setTimeout(() => {
+        if (!document.hidden) {
+          const photos = Array.from(
+            document.querySelectorAll('.hero-showcase, .bento-main, .bento-thumb, .service-img-wrap, .team-photo-card')
+          ).filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && r.bottom > 60 && r.top < window.innerHeight - 60;
+          });
+          if (photos.length) {
+            const pool = photos.length > 1 ? photos.filter((el) => el !== lastPhotoEl) : photos;
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            lastPhotoEl = pick;
+            triggerSheen(pick, 1950);
+          }
+        }
+        schedulePhotoSheen();
+      }, delay);
+    };
+    schedulePhotoSheen();
+  }
 })();

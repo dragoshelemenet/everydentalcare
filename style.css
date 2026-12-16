@@ -81,25 +81,25 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   top: -8px;
   bottom: -8px;
-  left: -75%;
-  width: 65%;
+  left: -80%;
+  width: 68%;
   background: linear-gradient(
     105deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.24) 26%,
-    rgba(255, 255, 255, 0.88) 50%,
-    rgba(255, 255, 255, 0.24) 74%,
+    rgba(255, 255, 255, 0.2) 28%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.2) 72%,
     rgba(255, 255, 255, 0) 100%
   );
-  filter: blur(7px);
+  filter: blur(8px);
   pointer-events: none;
   z-index: 3;
-  animation: brandFeatherSweep 4.8s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  animation: brandFeatherSweep 10.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 @keyframes brandFeatherSweep {
-  0%, 56% { transform: translateX(0); opacity: 0; }
-  65% { opacity: 1; }
-  92% { opacity: 0.92; }
+  0%, 84% { transform: translateX(0); opacity: 0; }
+  88% { opacity: 0.95; }
+  97% { opacity: 0.85; }
   100% { transform: translateX(360%); opacity: 0; }
 }
 .brand-logo-img {
@@ -135,13 +135,33 @@ button { font-family: inherit; cursor: pointer; }
 .btn-primary::after {
   content: "";
   position: absolute;
-  top: 0; left: -120%;
-  width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.55s ease;
+  top: -8px;
+  bottom: -8px;
+  left: -95%;
+  width: 72%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(255, 255, 255, 0.18) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(7px);
+  pointer-events: none;
+  opacity: 0;
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
-.btn-primary:hover::after { left: 140%; }
+.btn-primary:hover::after { left: 145%; opacity: 1; }
+.btn-primary.sheen-go::after {
+  animation: ctaFeatherSweep 1.35s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes ctaFeatherSweep {
+  0% { transform: translateX(0); opacity: 0; }
+  18% { opacity: 0.92; }
+  85% { opacity: 0.85; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(9, 106, 138, 0.34); }
 
 .btn-outline {
@@ -216,6 +236,7 @@ button { font-family: inherit; cursor: pointer; }
 .hero-trust-card span { display: block; font-size: 0.74rem; color: var(--text-muted); line-height: 1.35; }
 
 .hero-showcase {
+  position: relative;
   background: #061424;
   border-radius: 16px;
   overflow: hidden;
@@ -295,6 +316,7 @@ button { font-family: inherit; cursor: pointer; }
   height: 100%;
 }
 .bento-thumb {
+  position: relative;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -355,7 +377,7 @@ button { font-family: inherit; cursor: pointer; }
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
-.service-img-wrap { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
+.service-img-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
 .service-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
 .service-card:hover .service-img-wrap img { transform: scale(1.04); }
 .service-body { padding: 15px 16px; display: flex; flex-direction: column; flex: 1; }
@@ -390,6 +412,7 @@ button { font-family: inherit; cursor: pointer; }
   align-items: stretch;
 }
 .team-photo-card {
+  position: relative;
   background: #fff; border: 1px solid var(--border);
   border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
   display: flex; flex-direction: column;
@@ -1047,4 +1070,55 @@ a[href^="tel:"] { font-variant-numeric: tabular-nums; }
   .hero-btn-grid .btn-primary,
   .hero-btn-grid .btn-outline { padding: 10px 10px; font-size: 0.8rem; }
   .section { padding: 26px 0; }
+}
+
+/* Smooth occasional feathered white sheen across photos */
+.hero-showcase::after,
+.bento-main::after,
+.bento-thumb::after,
+.service-img-wrap::after,
+.team-photo-card::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -85%;
+  width: 68%;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.12) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+.hero-showcase.sheen-go::after,
+.bento-main.sheen-go::after,
+.bento-thumb.sheen-go::after,
+.service-img-wrap.sheen-go::after,
+.team-photo-card.sheen-go::after {
+  animation: photoFeatherSweep 1.85s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes photoFeatherSweep {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 0.95; }
+  82% { opacity: 0.85; }
+  100% { transform: translateX(350%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand::after,
+  .btn-primary.sheen-go::after,
+  .hero-showcase.sheen-go::after,
+  .bento-main.sheen-go::after,
+  .bento-thumb.sheen-go::after,
+  .service-img-wrap.sheen-go::after,
+  .team-photo-card.sheen-go::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
 }
