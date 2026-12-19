@@ -330,4 +330,94 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/tour-360.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/tur-360.html" />
   </url>
+  <url>
+    <loc>https://everydentalcare.md/politika-konfidencialnosti.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-confidentialitate.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/ro/politica-de-confidentialitate.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-confidentialitate.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/en/privacy-policy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-confidentialitate.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-konfidencialnosti.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/politika-cookie.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-cookie.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-cookies.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/cookie-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-cookie.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/ro/politica-de-cookies.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-cookie.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-cookies.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/cookie-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-cookie.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/en/cookie-policy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/politika-cookie.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/politica-de-cookies.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/cookie-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/politika-cookie.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/usloviya.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/usloviya.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/termeni-si-conditii.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/usloviya.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/ro/termeni-si-conditii.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/usloviya.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/termeni-si-conditii.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/usloviya.html" />
+  </url>
+  <url>
+    <loc>https://everydentalcare.md/en/terms.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://everydentalcare.md/usloviya.html" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://everydentalcare.md/ro/termeni-si-conditii.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://everydentalcare.md/en/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everydentalcare.md/usloviya.html" />
+  </url>
 </urlset>

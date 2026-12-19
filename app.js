@@ -108,13 +108,15 @@
   showSlide(0);
   resetAuto();
 
-  // 4. Centered GDPR Cookie Consent + Strict Opt-In GA4 (G-49G2EEHQVZ)
+  // 4. Centered GDPR Cookie Consent + Strict Opt-In GA4 (G-49G2EEHQVZ) & Microsoft Clarity (zvlztys9qk)
   const CONSENT_KEY = 'edc_cookie_consent_v1';
+  const CLARITY_ID = 'zvlztys9qk';
+  const POLICY_URL = { ru: '/politika-cookie.html', ro: '/ro/politica-de-cookies.html', en: '/en/cookie-policy.html' }[lang] || '/politika-cookie.html';
   const COPY = {
-    ru: { text: 'Мы используем необходимые файлы cookie для работы сайта и cookie аналитики только с вашего согласия.', accept: 'Принять', essential: 'Только необходимые' },
-    ro: { text: 'Folosim cookie-uri esențiale pentru funcționarea site-ului și opționale de analiză doar cu acordul dumneavoastră.', accept: 'Acceptă', essential: 'Doar Esențiale' },
-    en: { text: 'We use essential cookies for site functionality and optional analytics cookies only with your consent.', accept: 'Accept', essential: 'Essential Only' }
-  }[lang] || { text: 'We use essential cookies and optional analytics cookies only with your consent.', accept: 'Accept', essential: 'Essential Only' };
+    ru: { text: 'Мы используем необходимые файлы cookie для работы сайта и, только с вашего согласия, анонимную статистику и запись навигации (Google Analytics, Microsoft Clarity).', accept: 'Принять', essential: 'Только необходимые', policy: 'Политика cookies' },
+    ro: { text: 'Folosim cookie-uri esențiale pentru funcționarea site-ului și, doar cu acordul dumneavoastră, statistici anonime și reluare a navigării (Google Analytics, Microsoft Clarity).', accept: 'Acceptă', essential: 'Doar Esențiale', policy: 'Politica cookies' },
+    en: { text: 'We use essential cookies for site functionality and, only with your consent, anonymous analytics and navigation replay (Google Analytics, Microsoft Clarity).', accept: 'Accept', essential: 'Essential Only', policy: 'Cookie Policy' }
+  }[lang] || { text: 'We use essential cookies for site functionality and, only with your consent, optional analytics cookies.', accept: 'Accept', essential: 'Essential Only', policy: 'Cookie Policy' };
 
   function bootGA() {
     if (window._edcGaLoaded) return;
@@ -125,24 +127,51 @@
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = window.gtag || gtag;
+    window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', 'G-49G2EEHQVZ');
   }
 
+  // Zero-lag Microsoft Clarity loader: strictly Opt-In, idle-deferred, forms masked
+  function bootClarity() {
+    if (!CLARITY_ID || window._edcClarityLoaded) return;
+    window._edcClarityLoaded = true;
+    const launch = () => {
+      try {
+        document.querySelectorAll('form, input, textarea, select, [data-sensitive]').forEach((el) => el.setAttribute('data-clarity-mask', 'true'));
+      } catch (e) {}
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.id = 'edc-clarity-tag'; t.async = 1;
+        t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+        y = l.getElementsByTagName(r)[0];
+        if (y && y.parentNode) y.parentNode.insertBefore(t, y); else l.head.appendChild(t);
+      })(window, document, 'clarity', 'script', CLARITY_ID);
+      try { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); } catch (e) {}
+    };
+    setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(launch, { timeout: 2500 });
+      else launch();
+    }, 2400);
+  }
+
+  function bootConsented() { bootGA(); bootClarity(); }
+
   let saved = null;
   try { saved = localStorage.getItem(CONSENT_KEY); } catch {}
   if (saved === 'accepted') {
-    bootGA();
+    bootConsented();
   } else if (saved !== 'rejected') {
     const el = document.createElement('div');
     el.className = 'cookie-banner';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Cookie preferences');
-    el.innerHTML = `<p>${COPY.text}</p><div class="cookie-btns"><button type="button" class="cookie-accept" id="edcAccept">${COPY.accept}</button><button type="button" class="cookie-essential" id="edcEssential">${COPY.essential}</button></div>`;
+    el.innerHTML = `<p>${COPY.text} <a href="${POLICY_URL}" style="color:#7dd3fc;text-decoration:underline;font-weight:700">${COPY.policy}</a></p><div class="cookie-btns"><button type="button" class="cookie-accept" id="edcAccept">${COPY.accept}</button><button type="button" class="cookie-essential" id="edcEssential">${COPY.essential}</button></div>`;
     document.body.appendChild(el);
     document.getElementById('edcAccept').addEventListener('click', () => {
       try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch {}
-      bootGA();
+      bootConsented();
       el.remove();
     });
     document.getElementById('edcEssential').addEventListener('click', () => {

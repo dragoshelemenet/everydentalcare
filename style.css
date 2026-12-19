@@ -1122,3 +1122,6 @@ a[href^="tel:"] { font-variant-numeric: tabular-nums; }
     opacity: 0 !important;
   }
 }
+
+.footer-legal{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.footer-legal a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
