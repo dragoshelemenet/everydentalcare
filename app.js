@@ -167,7 +167,7 @@
       gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied'});
       gtag('set',{page_location:location.origin+'/',page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false});
       gtag('js',new Date());
-      gtag('config',id,{cookie_expires:15552000,send_page_view:false});
+      gtag('config',id,{cookie_expires:5184000,cookie_update:false,send_page_view:false});
       gtag('event','page_view',{page_location:location.origin+'/',page_referrer:'',send_to:id});
       const script=document.createElement('script');
       script.src='https://www.googletagmanager.com/gtag/js?id='+id;script.async=true;script.referrerPolicy='no-referrer';
