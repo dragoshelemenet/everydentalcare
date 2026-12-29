@@ -32,6 +32,14 @@
   const menuBtn = document.getElementById('menuToggle');
   const navRight = document.getElementById('navRight');
   if (menuBtn && navRight) {
+    menuBtn.setAttribute('aria-controls', navRight.id);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navRight.classList.contains('open')) {
+        navRight.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.focus();
+      }
+    });
     menuBtn.addEventListener('click', () => {
       const open = navRight.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
