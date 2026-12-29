@@ -978,7 +978,8 @@ a[href^="tel:"] { font-variant-numeric: tabular-nums; }
   bottom: 22px;
   transform: translateX(-50%);
   z-index: 1800;
-  width: min(680px, calc(100vw - 28px));
+  width: min(1000px, calc(100vw - 28px));
+  max-height: calc(100dvh - 110px); overflow: auto;
   background: rgba(6, 20, 36, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1131,3 +1132,9 @@ a[href^="tel:"] { font-variant-numeric: tabular-nums; }
 .clinic-source summary{display:list-item;padding:.65rem 0}
 .article-card p a,.clinic-source a,.tour-contact-strip a{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:768px){.tour-contact-strip strong{flex-basis:100%;text-align:center}}
+
+.cookie-banner p { font-size: .875rem; }
+.cookie-banner .cookie-btns { flex-wrap: wrap; justify-content: center; }
+.cookie-banner .cookie-btns button { min-width: 108px; min-height: 44px; font-size: .875rem; }
+.cookie-banner .cookie-accept { background: #e4f6ff; color: #09324b; }
+.cookie-banner .cookie-accept:hover { background: #b7e5ff; }

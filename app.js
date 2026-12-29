@@ -117,14 +117,33 @@
   resetAuto();
 
   // 4. Centered GDPR Cookie Consent + Strict Opt-In GA4 (G-49G2EEHQVZ) & Microsoft Clarity (zvlztys9qk)
-  const CONSENT_KEY = 'edc_cookie_consent_v1';
+  const CONSENT_KEY = 'edc_cookie_consent_v2';
   const CLARITY_ID = 'zvlztys9qk';
   const POLICY_URL = { ru: '/politika-cookie.html', ro: '/ro/politica-de-cookies.html', en: '/en/cookie-policy.html' }[lang] || '/politika-cookie.html';
-  const COPY = {
-    ru: { text: 'Мы используем необходимые файлы cookie для работы сайта и, только с вашего согласия, анонимную статистику и запись навигации (Google Analytics, Microsoft Clarity).', accept: 'Принять', essential: 'Только необходимые', policy: 'Политика cookies' },
-    ro: { text: 'Folosim cookie-uri esențiale pentru funcționarea site-ului și, doar cu acordul dumneavoastră, statistici anonime și reluare a navigării (Google Analytics, Microsoft Clarity).', accept: 'Acceptă', essential: 'Doar Esențiale', policy: 'Politica cookies' },
-    en: { text: 'We use essential cookies for site functionality and, only with your consent, anonymous analytics and navigation replay (Google Analytics, Microsoft Clarity).', accept: 'Accept', essential: 'Essential Only', policy: 'Cookie Policy' }
-  }[lang] || { text: 'We use essential cookies for site functionality and, only with your consent, optional analytics cookies.', accept: 'Accept', essential: 'Essential Only', policy: 'Cookie Policy' };
+  const messages = {
+  "ro": {
+    "title": "Cookie-uri și confidențialitate",
+    "text": "Cu acordul dumneavoastră, folosim cookie-uri pentru analiza traficului și înregistrarea interacțiunilor cu paginile site-ului.",
+    "accept": "Accept",
+    "reject": "Refuz",
+    "policy": "Politica privind cookie-urile"
+  },
+  "en": {
+    "title": "Cookies and privacy",
+    "text": "With your consent, we use cookies to analyse traffic and record how visitors interact with the website.",
+    "accept": "Accept",
+    "reject": "Decline",
+    "policy": "Cookie policy"
+  },
+  "ru": {
+    "title": "Файлы cookie и конфиденциальность",
+    "text": "С вашего согласия мы используем файлы cookie для анализа посещаемости и записи действий на страницах сайта.",
+    "accept": "Принять",
+    "reject": "Отклонить",
+    "policy": "Политика использования файлов cookie"
+  }
+};
+  const COPY = messages[lang] || messages.en;
 
   function bootGA() {
     if (window._edcGaLoaded) return;
@@ -164,22 +183,62 @@
     }, 2400);
   }
 
-  function bootConsented() { bootGA(); bootClarity(); }
+  function addWithdrawal() {
+    const links = document.querySelector('.footer-legal');
+    if (!links || links.querySelector('[data-withdraw]')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('data-withdraw', '');
+    button.textContent = ({ ro: 'Retrag acordul', en: 'Withdraw consent', ru: 'Отозвать согласие' })[lang.slice(0, 2)] || 'Withdraw consent';
+    button.style.cssText = 'background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:4px 0';
+    button.addEventListener('click', () => window.edcResetConsent(true));
+    links.append(' · ', button);
+  }
 
+  function bootConsented() {
+    addWithdrawal();
+    bootGA();
+    bootClarity();
+  }
+
+  window.edcResetConsent = function (withdraw) {
+    try {
+      localStorage.removeItem('edc_cookie_consent_v1');
+      localStorage.removeItem(CONSENT_KEY);
+      if (withdraw === true) localStorage.setItem(CONSENT_KEY, 'rejected');
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.split('=')[0].trim();
+        if (!/^(_ga(_.*)?|_gid|_gat|_clck|_clsk)$/.test(name)) continue;
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=everydentalcare.md; SameSite=Lax';
+      }
+    } catch {}
+    location.reload();
+  };
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   let saved = null;
   try { saved = localStorage.getItem(CONSENT_KEY); } catch {}
+  if (!saved) {
+    try {
+      if (localStorage.getItem('edc_cookie_consent_v1') === 'rejected') {
+        saved = 'rejected';
+        localStorage.setItem(CONSENT_KEY, saved);
+      }
+    } catch {}
+  }
   if (saved === 'accepted') {
     bootConsented();
   } else if (saved !== 'rejected') {
     const el = document.createElement('div');
     el.className = 'cookie-banner';
     el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-label', 'Cookie preferences');
-    el.innerHTML = `<p>${COPY.text} <a href="${POLICY_URL}" style="color:#7dd3fc;text-decoration:underline;font-weight:700">${COPY.policy}</a></p><div class="cookie-btns"><button type="button" class="cookie-accept" id="edcAccept">${COPY.accept}</button><button type="button" class="cookie-essential" id="edcEssential">${COPY.essential}</button></div>`;
+    el.setAttribute('aria-label', COPY.title);
+    el.innerHTML = `<p><strong style="display:block;font-size:1rem;color:#fff;margin-bottom:5px">${COPY.title}</strong>${COPY.text} <a href="${POLICY_URL}" style="color:#7dd3fc;text-decoration:underline;font-weight:700">${COPY.policy}</a></p><div class="cookie-btns"><button type="button" class="cookie-essential" id="edcEssential">${COPY.reject}</button><button type="button" class="cookie-accept" id="edcAccept">${COPY.accept}</button></div>`;
     document.body.appendChild(el);
     document.getElementById('edcAccept').addEventListener('click', () => {
       try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch {}
       bootConsented();
+      startPulse();
       el.remove();
     });
     document.getElementById('edcEssential').addEventListener('click', () => {
@@ -189,55 +248,64 @@
   }
 
   // 5. WSOD Marketing Hub — Cookieless Pulse v2 (s: 'everydental')
-  const _t0 = Date.now();
-  const _sid = Math.random().toString(36).slice(2, 10);
-  const _qs = new URLSearchParams(location.search);
-  const _utm = [_qs.get('utm_source'), _qs.get('utm_campaign'), _qs.get('utm_content')].filter(Boolean).join(' / ').slice(0, 60);
-  const _vw = (screen.width || innerWidth) + 'x' + (screen.height || innerHeight);
-  const _lg = navigator.language || '';
-  let _maxScroll = 0;
-
-  const _measureScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    if (h > 0) _maxScroll = Math.max(_maxScroll, Math.min(100, Math.round((scrollY / h) * 100)));
-  };
-  const _sendPulse = (ev, dur, lb) => {
-    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  let pulseStarted = false;
+  function startPulse() {
+    if (pulseStarted || !['everydentalcare.md', 'www.everydentalcare.md'].includes(location.hostname)) return;
+    pulseStarted = true;
+    const _t0 = Date.now();
+    const _sid = Math.random().toString(36).slice(2, 10);
+    let source = '';
     try {
-      const body = JSON.stringify({
-        s: 'everydental', e: ev, p: location.pathname || '/',
-        r: ev === 'view' ? (document.referrer || '') : '',
-        d: dur || 0, sc: ev === 'leave' ? _maxScroll : 0,
-        lg: _lg, vw: _vw, utm: ev === 'view' ? _utm : '', lb: lb || '', sid: _sid
-      });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon('https://wsod.cloud/api/public/pulse-hit', new Blob([body], { type: 'text/plain' }));
-      }
+      const referrer = new URL(document.referrer);
+      if (['http:', 'https:'].includes(referrer.protocol)) source = referrer.origin;
     } catch {}
-  };
-  _sendPulse('view', 0, '');
-  addEventListener('scroll', _measureScroll, { passive: true });
-  let _left = false;
-  const _onLeave = () => {
-    if (_left) return;
-    _left = true;
-    _measureScroll();
-    const sec = Math.round((Date.now() - _t0) / 1000);
-    if (sec >= 1) _sendPulse('leave', sec, '');
-  };
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') _onLeave(); });
-  window.addEventListener('pagehide', _onLeave);
-
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest && e.target.closest('a,button');
-    if (!el) return;
-    const h = el.getAttribute('href') || '';
-    if (h.startsWith('tel:')) _sendPulse('call', 0, 'Telefon');
-    else if (h.includes('t.me/everydentalcare')) _sendPulse('lead', 0, 'Telegram');
-    else if (h.includes('instagram.com')) _sendPulse('lead', 0, 'Instagram');
-    else if (h.includes('maps.app.goo.gl') || h.includes('maps.google.com')) _sendPulse('lead', 0, 'Google Maps');
-  }, { passive: true });
-
+    const _lg = navigator.language || '';
+    let _maxScroll = 0;
+    const _measureScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      if (h > 0) _maxScroll = Math.max(_maxScroll, Math.min(100, Math.round((scrollY / h) * 100)));
+    };
+    const _sendPulse = (ev, dur, lb) => {
+      try { if (localStorage.getItem(CONSENT_KEY) !== 'accepted') return; } catch { return; }
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+      try {
+        const body = JSON.stringify({
+          s: 'everydental', e: ev, p: new URL(document.querySelector('link[rel=canonical]')?.href || location.origin).pathname,
+          r: ev === 'view' ? source : '',
+          d: dur || 0, sc: ev === 'leave' ? _maxScroll : 0,
+          lg: _lg,   lb: lb || '', sid: _sid
+        });
+        fetch('https://wsod.cloud/api/public/pulse-hit', {
+          method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'
+        }).catch(() => {});
+      } catch {}
+    };
+    _sendPulse('view', 0, '');
+    addEventListener('scroll', _measureScroll, { passive: true });
+    let _left = false;
+    const _onLeave = () => {
+      if (_left) return;
+      _left = true;
+      _measureScroll();
+      const sec = Math.round((Date.now() - _t0) / 1000);
+      if (sec >= 1) _sendPulse('leave', sec, '');
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') _onLeave(); });
+    window.addEventListener('pagehide', _onLeave);
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest && e.target.closest('a,button');
+      if (!el) return;
+      const h = el.getAttribute('href') || '';
+      if (h.startsWith('tel:')) _sendPulse('call', 0, 'Telefon');
+      else if (h.includes('t.me/everydentalcare')) _sendPulse('lead', 0, 'Telegram');
+      else if (h.includes('instagram.com')) _sendPulse('lead', 0, 'Instagram');
+      else if (h.includes('maps.app.goo.gl') || h.includes('maps.google.com')) _sendPulse('lead', 0, 'Google Maps');
+    }, { passive: true });
+  }
+  if (saved === 'accepted') startPulse();
+  window.addEventListener('storage', event => {
+    if ((event.key === CONSENT_KEY || event.key === null) && event.newValue !== 'accepted') location.reload();
+  });
   // Calm occasional feathered sheen on primary CTA buttons & random visible photos
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const triggerSheen = (el, durationMs) => {
