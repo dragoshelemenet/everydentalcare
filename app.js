@@ -131,15 +131,15 @@
   const text = en ? {
     title:'Cookies and privacy', details:'Details', settings:'Cookie settings', reject:'Reject', accept:'Accept', save:'Save choices', withdraw:'Withdraw consent',
     body:'With your consent, we use cookies to measure visits and record interactions.',
-    stats:'Visit statistics (Pulse, Google Analytics)', replay:'Homepage session replay (Microsoft Clarity)'
+    stats:'Visit statistics (WSOD Pulse)', replay:'Homepage session replay (Microsoft Clarity)'
   } : ru ? {
     title:'Файлы cookie и конфиденциальность', details:'Подробнее', settings:'Настройки cookie', reject:'Отклонить', accept:'Принять', save:'Сохранить выбор', withdraw:'Отозвать согласие',
     body:'С вашего согласия мы используем cookie для статистики и записи действий на сайте.',
-    stats:'Статистика посещений (Pulse, Google Analytics)', replay:'Запись сеансов на главной странице (Microsoft Clarity)'
+    stats:'Статистика посещений (WSOD Pulse)', replay:'Запись сеансов на главной странице (Microsoft Clarity)'
   } : {
     title:'Cookie-uri și confidențialitate', details:'Detalii', settings:'Setări cookie-uri', reject:'Refuz', accept:'Accept', save:'Salvez selecția', withdraw:'Retrag acordul',
     body:'Cu acordul dvs., folosim cookie-uri pentru statistici și înregistrarea interacțiunilor.',
-    stats:'Statistici de vizitare (Pulse, Google Analytics)', replay:'Reluarea sesiunilor pe pagina principală (Microsoft Clarity)'
+    stats:'Statistici de vizitare (WSOD Pulse)', replay:'Reluarea sesiunilor pe pagina principală (Microsoft Clarity)'
   };
   function read() {
     try {
@@ -149,30 +149,19 @@
     } catch {}
     return null;
   }
-  function clean() {
+  function clean(keepReplay=false) {
     try {
       for (const pair of document.cookie.split(';')) {
         const name = pair.split('=')[0].trim();
-        if (!/^(_clck|_clsk|_ga(_.*)?|_gid|_gat|_gcl_au|_fb[pc]|_ttp)$/.test(name)) continue;
+        // Retire old measurement cookies even for returning visitors who opted into replay.
+        const oldMeasurement = /^(_ga(_.*)?|_gid|_gat(_.*)?)$/.test(name);
+        if (!oldMeasurement && (keepReplay || !/^(_clck|_clsk|_gcl_au|_fb[pc]|_ttp)$/.test(name))) continue;
         for (const domain of ['', '; Domain='+location.hostname.replace(/^www\./,'')])
           document.cookie = name+'=; Max-Age=0; Path=/; SameSite=Lax'+domain;
       }
     } catch {}
   }
   function startStats() {
-    if(publicEntry){
-      window.dataLayer=window.dataLayer||[];
-      function gtag(){window.dataLayer.push(arguments);}
-      const id='G-49G2EEHQVZ';
-      gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied'});
-      gtag('set',{page_location:location.origin+'/',page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false});
-      gtag('js',new Date());
-      gtag('config',id,{cookie_expires:5184000,cookie_update:false,send_page_view:false});
-      gtag('event','page_view',{page_location:location.origin+'/',page_referrer:'',send_to:id});
-      const script=document.createElement('script');
-      script.src='https://www.googletagmanager.com/gtag/js?id='+id;script.async=true;script.referrerPolicy='no-referrer';
-      document.head.append(script);
-    }
     const t = Date.now();
     let left = false, scroll = 0;
     function send(e,lb='') {
@@ -293,7 +282,7 @@
   function activate(v){
     withdraw.hidden=!(v?.stats || v?.replay);
     withdraw.style.display=withdraw.hidden?'none':'inline-block';
-    if (!v?.replay) clean();
+    clean(Boolean(v?.replay));
     if (!v) {openPanel(false);return;}
     refresh();
     if (v.stats) startStats();
@@ -305,7 +294,6 @@
     try {localStorage.setItem(key,JSON.stringify({...v,at:Date.now()}));}
     catch {try{localStorage.removeItem(key);}catch{} clean();if(was)location.reload();return;}
     if(was?.stats || was?.replay) {
-      if(!v.stats)window["ga-disable-G-49G2EEHQVZ"]=true;
       if(was.replay && !v.replay) window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
       clean();location.reload();return;
     }
