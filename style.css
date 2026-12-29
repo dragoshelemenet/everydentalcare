@@ -1138,3 +1138,11 @@ a[href^="tel:"] { font-variant-numeric: tabular-nums; }
 .cookie-banner .cookie-btns button { min-width: 108px; min-height: 44px; font-size: .875rem; }
 .cookie-banner .cookie-accept { background: #e4f6ff; color: #09324b; }
 .cookie-banner .cookie-accept:hover { background: #b7e5ff; }
+
+@media (max-width:374px) {
+  .site-header .brand{min-width:0;flex-shrink:1;padding-right:2px;gap:6px;border-radius:4px}
+  .site-header .brand-name{font-size:.82rem;white-space:normal;line-height:1.15}
+  .site-header .brand-logo-img{width:28px;height:28px;flex-shrink:0}
+  .site-header .nav-right{flex-shrink:0}
+  .site-header .lang-switcher a{padding:5px}
+}
