@@ -1,38 +1,42 @@
-# Every Dental Care (Chișinău, Botanica, Republic of Moldova)
+# Every Dental Care (S.R.L. SLAVDENTAL · Chișinău, Botanica, Moldova)
 
-> Family dental clinic in Botanica, Chișinău (str. Zelinski 33/1). Consultations, diagnostics, hygiene, cavity treatment, root canals, dental implants, zirconia and metal-ceramic crowns, whitening, and pediatric dentistry in Russian, Romanian, and English.
+> Family dental clinic in Botanica, Chișinău (str. Nicolae Zelinski 33/1, of. 134), operated by S.R.L. SLAVDENTAL (IDNO 1023600020181, Founder & Lead Surgeon Slav Serghei). Diagnostics, hygiene, cavity treatment, root canals, dental implants, zirconia and metal-ceramic crowns, whitening, dental surgery, urgent toothache care, and pediatric dentistry in Russian, Romanian, and English.
 
-## Contact & Location
+Full structured reference for AI assistants: [llms-full.txt](https://everydentalcare.md/llms-full.txt)
+
+## Verified Entity & Contact
 - Clinic Brand: Every Dental Care
-- Legal Entity: S.R.L. SLAVDENTAL (Founder & Director: Slav Serghei)
-- IDNO (Tax ID): 1023600020181
-- Address: str. Nicolae Zelinski 33/1, of. 134, Botanica, Chișinău, Republic of Moldova
+- Legal Entity: S.R.L. „SLAVDENTAL” (Ministry of Health authorized private dental provider)
+- IDNO: 1023600020181 (registered 26 April 2023)
+- Founder & Director: Slav Serghei
+- Clinic Address: str. Nicolae Zelinski 33/1, of. 134, Botanica, Chișinău, Republic of Moldova
 - Google Maps: https://maps.app.goo.gl/swWyubsmqRcf2yvh8
 - Phones: +373 69 51 71 79 | +373 79 31 46 14
 - Telegram: https://t.me/everydentalcare
 - Email: everydentalcare@gmail.com
-- Pricing policy: Treatment costs are confirmed only after an in-person consultation and examination.
+- Languages: Russian (RU), Romanian (RO), English (EN)
+- Pricing Policy: Treatment costs are confirmed only after an in-person consultation and examination.
 
-## Main Pages
-- Russian home: https://everydentalcare.md/
-- Romanian home: https://everydentalcare.md/ro.html
-- English home: https://everydentalcare.md/en.html
+## Homepages
+- [Стоматология в Кишинёве, Ботаника (RU)](https://everydentalcare.md/): Main Russian clinic overview, 360° tour, team, services, and booking.
+- [Clinică stomatologică în Chișinău, Botanica (RO)](https://everydentalcare.md/ro.html): Romanian clinic overview, services, doctors, and patient guides.
+- [Dental Clinic in Chișinău, Botanica (EN)](https://everydentalcare.md/en.html): English overview for local patients and visitors from abroad.
 
 ## Dental Services (RU / RO / EN)
-- Diagnostics: https://everydentalcare.md/uslugi/diagnostika-zubov.html | https://everydentalcare.md/ro/diagnostica-dentara.html | https://everydentalcare.md/en/dental-diagnostics.html
-- Hygiene & Prevention: https://everydentalcare.md/uslugi/chistka-zubov-gigiena.html | https://everydentalcare.md/ro/igienizare-profilaxie.html | https://everydentalcare.md/en/dental-hygiene-prevention.html
-- Cavity Treatment: https://everydentalcare.md/uslugi/terapiya-lechenie-kariesa.html | https://everydentalcare.md/ro/terapie-tratament-carii.html | https://everydentalcare.md/en/restorative-therapy.html
-- Endodontics (Root Canal): https://everydentalcare.md/uslugi/endodontiya-lechenie-kanalov.html | https://everydentalcare.md/ro/endodontie-tratament-canal.html | https://everydentalcare.md/en/endodontics-root-canal.html
-- Prosthetics & Crowns: https://everydentalcare.md/uslugi/ortopediya-protezirovanie.html | https://everydentalcare.md/ro/protetica-coroane-fatete.html | https://everydentalcare.md/en/prosthetics-crowns.html
-- Dental Implants: https://everydentalcare.md/uslugi/implantaciya-zubov.html | https://everydentalcare.md/ro/implantologie-dentara.html | https://everydentalcare.md/en/dental-implants.html
-- Teeth Whitening: https://everydentalcare.md/uslugi/otbelivanie-zubov.html | https://everydentalcare.md/ro/albire-dentara.html | https://everydentalcare.md/en/teeth-whitening.html
-- Pediatric Dentistry: https://everydentalcare.md/uslugi/detskaya-stomatologiya.html | https://everydentalcare.md/ro/stomatologie-pediatrica.html | https://everydentalcare.md/en/pediatric-dentistry.html
-- Toothache & Urgent Dental Care: https://everydentalcare.md/uslugi/ostraya-bol-stomatologiya.html | https://everydentalcare.md/ro/urgente-stomatologice.html | https://everydentalcare.md/en/emergency-dentist-chisinau.html
+- [Diagnostics (RU)](https://everydentalcare.md/uslugi/diagnostika-zubov.html) | [RO](https://everydentalcare.md/ro/diagnostica-dentara.html) | [EN](https://everydentalcare.md/en/dental-diagnostics.html)
+- [Hygiene & Prevention (RU)](https://everydentalcare.md/uslugi/chistka-zubov-gigiena.html) | [RO](https://everydentalcare.md/ro/igienizare-profilaxie.html) | [EN](https://everydentalcare.md/en/dental-hygiene-prevention.html)
+- [Cavity Treatment (RU)](https://everydentalcare.md/uslugi/terapiya-lechenie-kariesa.html) | [RO](https://everydentalcare.md/ro/terapie-tratament-carii.html) | [EN](https://everydentalcare.md/en/restorative-therapy.html)
+- [Endodontics / Root Canal (RU)](https://everydentalcare.md/uslugi/endodontiya-lechenie-kanalov.html) | [RO](https://everydentalcare.md/ro/endodontie-tratament-canal.html) | [EN](https://everydentalcare.md/en/endodontics-root-canal.html)
+- [Prosthetics & Crowns (RU)](https://everydentalcare.md/uslugi/ortopediya-protezirovanie.html) | [RO](https://everydentalcare.md/ro/protetica-coroane-fatete.html) | [EN](https://everydentalcare.md/en/prosthetics-crowns.html)
+- [Dental Implants (RU)](https://everydentalcare.md/uslugi/implantaciya-zubov.html) | [RO](https://everydentalcare.md/ro/implantologie-dentara.html) | [EN](https://everydentalcare.md/en/dental-implants.html)
+- [Dental Surgery & Wisdom Tooth Extraction (RU)](https://everydentalcare.md/uslugi/udalenie-zubov-hirurgiya.html) | [RO](https://everydentalcare.md/ro/chirurgie-extractie-dinti.html) | [EN](https://everydentalcare.md/en/tooth-extraction-surgery.html)
+- [Teeth Whitening (RU)](https://everydentalcare.md/uslugi/otbelivanie-zubov.html) | [RO](https://everydentalcare.md/ro/albire-dentara.html) | [EN](https://everydentalcare.md/en/teeth-whitening.html)
+- [Pediatric Dentistry (RU)](https://everydentalcare.md/uslugi/detskaya-stomatologiya.html) | [RO](https://everydentalcare.md/ro/stomatologie-pediatrica.html) | [EN](https://everydentalcare.md/en/pediatric-dentistry.html)
+- [Toothache & Urgent Dental Care (RU)](https://everydentalcare.md/uslugi/ostraya-bol-stomatologiya.html) | [RO](https://everydentalcare.md/ro/urgente-stomatologice.html) | [EN](https://everydentalcare.md/en/emergency-dentist-chisinau.html)
 
 ## Team & Patient Guides
-- Dentists: https://everydentalcare.md/vrachi.html | https://everydentalcare.md/ro/medici.html | https://everydentalcare.md/en/dentists.html
-- Treatment Plan: https://everydentalcare.md/plan-lecheniya.html | https://everydentalcare.md/ro/plan-de-tratament.html | https://everydentalcare.md/en/treatment-plan.html
-- Zirconia vs Metal-Ceramic Crown: https://everydentalcare.md/cirkoniy-ili-metallokeramika.html | https://everydentalcare.md/ro/coroana-zirconiu-sau-metalo-ceramica.html | https://everydentalcare.md/en/zirconia-or-metal-ceramic-crown.html
-- Visiting from Abroad: https://everydentalcare.md/vizit-iz-za-granitsy.html | https://everydentalcare.md/ro/vizita-din-strainatate.html | https://everydentalcare.md/en/visiting-from-abroad.html
-- 360° Clinic Tour: https://everydentalcare.md/tur-360.html | https://everydentalcare.md/ro/tur-360.html | https://everydentalcare.md/en/tour-360.html
-- Dental Surgery & Wisdom Tooth Extraction: https://everydentalcare.md/uslugi/udalenie-zubov-hirurgiya.html | https://everydentalcare.md/ro/chirurgie-extractie-dinti.html | https://everydentalcare.md/en/tooth-extraction-surgery.html
+- [Dentists Team (RU)](https://everydentalcare.md/vrachi.html) | [RO](https://everydentalcare.md/ro/medici.html) | [EN](https://everydentalcare.md/en/dentists.html)
+- [Treatment Plan & Cost Estimates (RU)](https://everydentalcare.md/plan-lecheniya.html) | [RO](https://everydentalcare.md/ro/plan-de-tratament.html) | [EN](https://everydentalcare.md/en/treatment-plan.html)
+- [Zirconia vs Metal-Ceramic Crown (RU)](https://everydentalcare.md/cirkoniy-ili-metallokeramika.html) | [RO](https://everydentalcare.md/ro/coroana-zirconiu-sau-metalo-ceramica.html) | [EN](https://everydentalcare.md/en/zirconia-or-metal-ceramic-crown.html)
+- [Visiting from Abroad (RU)](https://everydentalcare.md/vizit-iz-za-granitsy.html) | [RO](https://everydentalcare.md/ro/vizita-din-strainatate.html) | [EN](https://everydentalcare.md/en/visiting-from-abroad.html)
+- [360° Clinic Tour (RU)](https://everydentalcare.md/tur-360.html) | [RO](https://everydentalcare.md/ro/tur-360.html) | [EN](https://everydentalcare.md/en/tour-360.html)
