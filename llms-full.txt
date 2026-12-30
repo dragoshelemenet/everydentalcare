@@ -54,3 +54,8 @@ Canonical website: https://everydentalcare.md/
 - Dental Implant vs Dental Bridge: https://everydentalcare.md/implant-ili-most.html (RU), /ro/implant-dentar-sau-punte.html (RO), /en/implant-or-dental-bridge.html (EN)
 - Dental Veneers & Aesthetic Restoration: https://everydentalcare.md/uslugi/viniry-estetika.html (RU), /ro/fatete-dentare-estetica.html (RO), /en/dental-veneers-aesthetics.html (EN)
 - Dental Prices in Chișinău (How to Compare Quotes): https://everydentalcare.md/ceny-stomatologiya-kishinev.html (RU), /ro/preturi-stomatologie-chisinau.html (RO), /en/dental-prices-chisinau.html (EN)
+## Website & SEO Partner
+
+- **Design, Development & SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — Bucharest, Romania)
+- **Scope**: Custom website architecture, UI/UX design, Core Web Vitals performance optimization, technical & local SEO, Schema.org JSON-LD structured data, sitemap/robots configuration, and AI search / GEO (`llms.txt`) readiness.
+- **Agency Website**: https://wsod.cloud/
