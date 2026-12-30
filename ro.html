@@ -23,11 +23,29 @@
   <meta name="twitter:description" content="Clinică stomatologică în Chișinău, Botanica (str. Zelinski 33/1). Consultații, tratament carii, canal, implant dentar, coroane, igienizare și copii." />
   <meta name="twitter:image" content="https://everydentalcare.md/img/srv-diagnostics.webp" />
   <link rel="icon" type="image/webp" href="/img/logo.webp" />
+  <link rel="apple-touch-icon" href="/img/logo.webp" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="image" href="/img/hero.webp" type="image/webp" fetchpriority="high" />
   <link href="/assets/fonts/local.css" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css?v=20261229p" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://everydentalcare.md/#website",
+      "url": "https://everydentalcare.md/",
+      "name": "Every Dental Care",
+      "alternateName": "Every Dental Care Chișinău",
+      "inLanguage": [
+        "ru",
+        "ro",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://everydentalcare.md/#clinic"
+      }
+    },
     {
       "@type": [
         "Dentist",
@@ -149,6 +167,22 @@
               "@type": "Service",
               "name": "Stomatologie pediatrică",
               "url": "https://everydentalcare.md/ro/stomatologie-pediatrica.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Durere de dinte și urgențe stomatologice",
+              "url": "https://everydentalcare.md/ro/urgente-stomatologice.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Chirurgie dentară și extracție măsea de minte",
+              "url": "https://everydentalcare.md/ro/chirurgie-extractie-dinti.html"
             }
           }
         ]
@@ -522,7 +556,7 @@
           <p style="font-size:0.85rem;color:rgba(255,255,255,0.68);max-width:320px;">Clinica stomatologică Every Dental Care din Chișinău (Botanica, str. Zelinski 33/1): diagnostic, tratament carii, endodonție, implantologie, coroane, igienizare și stomatologie pediatrică.</p>
         </div>
         <div>
-          <h4>Linkuri rapide</h4>
+          <h3>Linkuri rapide</h3>
           <ul>
             <li><a href="/ro.html#services">Servicii</a></li>
             <li><a href="/ro.html#clinic">Clinică</a></li>
@@ -533,7 +567,7 @@
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <ul>
             <li><a href="tel:+37369517179">+373 69 51 71 79</a></li>
             <li><a href="tel:+37379314614">+373 79 31 46 14</a></li>

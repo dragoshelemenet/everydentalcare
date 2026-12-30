@@ -1,0 +1,15 @@
+{
+  "name": "Every Dental Care — Chișinău, Botanica",
+  "short_name": "Every Dental",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1628",
+  "theme_color": "#0b1628",
+  "icons": [
+    {
+      "src": "/img/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    }
+  ]
+}

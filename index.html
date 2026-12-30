@@ -23,11 +23,29 @@
   <meta name="twitter:description" content="Стоматология Every Dental Care в Кишинёве, Ботаника (ул. Зелински 33/1). Лечение кариеса, каналов, имплантация, коронки, чистка и детский приём." />
   <meta name="twitter:image" content="https://everydentalcare.md/img/srv-diagnostics.webp" />
   <link rel="icon" type="image/webp" href="/img/logo.webp" />
+  <link rel="apple-touch-icon" href="/img/logo.webp" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="image" href="/img/hero.webp" type="image/webp" fetchpriority="high" />
   <link href="/assets/fonts/local.css" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css?v=20261229p" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://everydentalcare.md/#website",
+      "url": "https://everydentalcare.md/",
+      "name": "Every Dental Care",
+      "alternateName": "Every Dental Care Chișinău",
+      "inLanguage": [
+        "ru",
+        "ro",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://everydentalcare.md/#clinic"
+      }
+    },
     {
       "@type": [
         "Dentist",
@@ -149,6 +167,22 @@
               "@type": "Service",
               "name": "Детская стоматология",
               "url": "https://everydentalcare.md/uslugi/detskaya-stomatologiya.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Острая зубная боль и срочный приём",
+              "url": "https://everydentalcare.md/uslugi/ostraya-bol-stomatologiya.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Хирургия и удаление зубов мудрости",
+              "url": "https://everydentalcare.md/uslugi/udalenie-zubov-hirurgiya.html"
             }
           }
         ]
@@ -522,7 +556,7 @@
           <p style="font-size:0.85rem;color:rgba(255,255,255,0.68);max-width:320px;">Стоматологическая клиника Every Dental Care в Кишинёве (Ботаника, ул. Зелински 33/1): диагностика, лечение зубов, эндодонтия, имплантация, коронки, чистка и детский приём.</p>
         </div>
         <div>
-          <h4>Разделы</h4>
+          <h3>Разделы</h3>
           <ul>
             <li><a href="/#services">Услуги</a></li>
             <li><a href="/#clinic">Клиника</a></li>
@@ -533,7 +567,7 @@
           </ul>
         </div>
         <div>
-          <h4>Контакты</h4>
+          <h3>Контакты</h3>
           <ul>
             <li><a href="tel:+37369517179">+373 69 51 71 79</a></li>
             <li><a href="tel:+37379314614">+373 79 31 46 14</a></li>
