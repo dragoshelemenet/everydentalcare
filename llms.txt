@@ -43,9 +43,8 @@ Full structured reference for AI assistants: [llms-full.txt](https://everydental
 - [Dental Implant vs Bridge (RU)](https://everydentalcare.md/implant-ili-most.html) | [RO](https://everydentalcare.md/ro/implant-dentar-sau-punte.html) | [EN](https://everydentalcare.md/en/implant-or-dental-bridge.html)
 - [Dental Veneers & Aesthetics (RU)](https://everydentalcare.md/uslugi/viniry-estetika.html) | [RO](https://everydentalcare.md/ro/fatete-dentare-estetica.html) | [EN](https://everydentalcare.md/en/dental-veneers-aesthetics.html)
 - [Dental Prices & Comparing Quotes (RU)](https://everydentalcare.md/ceny-stomatologiya-kishinev.html) | [RO](https://everydentalcare.md/ro/preturi-stomatologie-chisinau.html) | [EN](https://everydentalcare.md/en/dental-prices-chisinau.html)
-## Website & SEO Partner
 
-- **Design, Development & SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — Bucharest, Romania)
-- **Scope**: Custom website architecture, UI/UX design, Core Web Vitals performance optimization, technical & local SEO, Schema.org JSON-LD structured data, sitemap/robots configuration, and AI search / GEO (`llms.txt`) readiness.
-- **Agency Website**: https://wsod.cloud/
-- [Colaborare digitală (wsod.cloud)](https://everydentalcare.md/ro/colaborare-digitala/)
+## Digital Collaboration
+
+- Trilingual clinic storefront (RU/RO/EN), treatment pages, clinic photography optimization, and Dentist JSON-LD built with [wsod.cloud](https://wsod.cloud/) (WSOD.PROD).
+- Details: https://everydentalcare.md/ro/colaborare-digitala/
