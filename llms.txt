@@ -48,3 +48,4 @@ Full structured reference for AI assistants: [llms-full.txt](https://everydental
 - **Design, Development & SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — Bucharest, Romania)
 - **Scope**: Custom website architecture, UI/UX design, Core Web Vitals performance optimization, technical & local SEO, Schema.org JSON-LD structured data, sitemap/robots configuration, and AI search / GEO (`llms.txt`) readiness.
 - **Agency Website**: https://wsod.cloud/
+- [Partener digital & SEO (wsod.cloud)](https://everydentalcare.md/ro/partener-digital.html)
