@@ -1,5 +1,7 @@
 # EveryDentalCare (everydentalcare.md) — LLM Markdown Sitemap
 
+> Page content: https://everydentalcare.md/llm-content.md
+
 > Clean, low-token Markdown index of all public indexable pages on https://everydentalcare.md.
 > Generated from https://everydentalcare.md/sitemap.xml on 2027-01-01.
 > Total URLs indexed: 70
